@@ -1,0 +1,124 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light dark;
+}
+
+body {
+  margin: 0;
+}
+
+html,
+body {
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+@media (min-width: 1024px) {
+  html,
+  body {
+    overflow: hidden;
+  }
+}
+
+.card-base {
+  display: flex;
+  height: 96px;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: 999px;
+  padding-left: 2rem;
+  padding-right: 2rem;
+  box-shadow: 0 12px 28px rgba(40, 58, 120, 0.16);
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -10px;
+  }
+}
+
+@keyframes float-mid {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -14px;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+.float-slow {
+  animation: float-slow 5.5s ease-in-out infinite;
+}
+
+.float-mid {
+  animation: float-mid 4.5s ease-in-out infinite;
+}
+
+.fade-up {
+  animation: fade-up 700ms ease-out both;
+  animation-delay: var(--enter-delay, 0ms);
+}
+
+.enter-d1 {
+  --enter-delay: 80ms;
+}
+
+.enter-d2 {
+  --enter-delay: 160ms;
+}
+
+.enter-d3 {
+  --enter-delay: 240ms;
+}
+
+.enter-d4 {
+  --enter-delay: 320ms;
+}
+
+.enter-d5 {
+  --enter-delay: 400ms;
+}
+
+.enter-d6 {
+  --enter-delay: 480ms;
+}
+
+.card-hover {
+  transition: box-shadow 240ms ease, filter 240ms ease;
+  will-change: filter;
+}
+
+.card-hover:hover {
+  box-shadow: 0 18px 34px rgba(41, 56, 120, 0.24);
+  filter: saturate(1.04);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .float-slow,
+  .float-mid,
+  .fade-up,
+  .card-hover {
+    animation: none !important;
+    transition: none !important;
+  }
+}
